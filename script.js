@@ -1,66 +1,174 @@
-// Array to store tasks
-let tasks = [];
+// ======================================
+// JavaScript To-Do List Application
+// Demonstrates:
+// Arrays, Recursion, Exception Handling,
+// DOM Manipulation, and External Library
+// ======================================
 
-// Add a task
+// Array that stores tasks
+let tasks = []
+
+// --------------------------------------
+// Function: addTask
+// Purpose: Adds a new task to the list
+// --------------------------------------
 function addTask(){
-    try{
-        const input = document.getElementById("taskInput");
-        const task = input.value;
 
-        if(task === ""){
-            throw "Task cannot be empty!";
-        }
+try{
 
-        tasks.push(task);
-        input.value = "";
+const input = document.getElementById("taskInput")
+const task = input.value.trim()
 
-        displayTasks();
-
-    }catch(error){
-        alert(error);
-    }
+// Exception handling
+if(task === ""){
+throw "Task cannot be empty"
 }
+
+// Add task to array
+tasks.push(task)
+
+// Clear input
+input.value=""
 
 // Display tasks
+displayTasks()
+
+}
+catch(error){
+
+alert(error)
+
+}
+
+}
+
+// --------------------------------------
+// Function: displayTasks
+// Purpose: Displays tasks on the screen
+// --------------------------------------
 function displayTasks(){
 
-    const list = document.getElementById("taskList");
-    list.innerHTML = "";
+const list = document.getElementById("taskList")
 
-    tasks.forEach((task,index)=>{
+list.innerHTML=""
 
-        const li = document.createElement("li");
-        li.textContent = task;
+// ES6 Array Function
+tasks.forEach((task,index)=>{
 
-        li.onclick = function(){
-            li.classList.toggle("completed");
-        };
+const li = document.createElement("li")
 
-        list.appendChild(li);
-    });
+li.textContent = task
+
+// Click to remove task
+li.onclick = function(){
+
+removeTask(index)
+
 }
 
-// Recursion example
-function countdown(n){
+list.appendChild(li)
 
-    if(n <= 0){
-        console.log("Done!");
-        return;
-    }
+})
 
-    console.log(n);
-
-    countdown(n-1);
 }
 
-// Run recursion
-countdown(5);
+// --------------------------------------
+// Function: removeTask
+// Purpose: Removes a task from the array
+// --------------------------------------
+function removeTask(index){
 
-// Native ES6 array function example
-function showTasks(){
+tasks.splice(index,1)
 
-    const upperTasks = tasks.map(task => task.toUpperCase());
+displayTasks()
 
-    console.log("Tasks in uppercase:", upperTasks);
+}
+
+// --------------------------------------
+// Function: clearTasks
+// Purpose: Clears all tasks
+// --------------------------------------
+function clearTasks(){
+
+tasks=[]
+
+displayTasks()
+
+}
+
+// --------------------------------------
+// Function: recursiveCountdown
+// Purpose: Demonstrates recursion
+// --------------------------------------
+function recursiveCountdown(n){
+
+if(n <= 0){
+
+console.log("Countdown finished")
+
+return
+
+}
+
+console.log("Countdown:",n)
+
+recursiveCountdown(n-1)
+
+}
+
+// Run recursion example
+recursiveCountdown(3)
+
+// --------------------------------------
+// Function: showUpperCaseTasks
+// Purpose: Demonstrates ES6 map function
+// --------------------------------------
+function showUpperCaseTasks(){
+
+const upper = tasks.map(task => task.toUpperCase())
+
+console.log("Uppercase tasks:", upper)
+
+}
+
+// --------------------------------------
+// Function: shuffleTasks
+// Purpose: Demonstrates use of external library (lodash)
+// --------------------------------------
+function shuffleTasks(){
+
+const shuffled = _.shuffle(tasks)
+
+console.log("Shuffled tasks:",shuffled)
+
+}
+
+// --------------------------------------
+// Function: countTasks
+// Purpose: Displays number of tasks
+// --------------------------------------
+function countTasks(){
+
+console.log("Total tasks:",tasks.length)
+
+}
+
+// --------------------------------------
+// Function: checkTaskExists
+// Purpose: Checks if task already exists
+// --------------------------------------
+function checkTaskExists(task){
+
+return tasks.includes(task)
+
+}
+
+// --------------------------------------
+// Function: logTasks
+// Purpose: Prints tasks to console
+// --------------------------------------
+function logTasks(){
+
+console.log("Current tasks:",tasks)
 
 }

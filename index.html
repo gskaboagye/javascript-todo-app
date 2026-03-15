@@ -1,22 +1,40 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>JavaScript To-Do List</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<title>JavaScript To-Do List</title>
+
+<!-- Link to external CSS for styling -->
+<link rel="stylesheet" href="style.css">
+
+<!-- External JavaScript Library (Lodash) for array utilities -->
+<script src="https://cdn.jsdelivr.net/npm/lodash/lodash.min.js"></script>
+
 </head>
 
 <body>
 
-<h1>To-Do List</h1>
+<!-- Page Heading -->
+<h1>My JavaScript To-Do List</h1>
 
-<input type="text" id="taskInput" placeholder="Enter a task">
-<button onclick="addTask()">Add Task</button>
+<!-- Main container for input and list -->
+<div class="container">
 
-<ul id="taskList"></ul>
+  <!-- Input field for new tasks -->
+  <input type="text" id="taskInput" placeholder="Enter a new task">
 
-<!-- JS Library -->
-<script src="https://cdn.jsdelivr.net/npm/lodash/lodash.min.js"></script>
+  <!-- Button to add task -->
+  <button onclick="addTask()">Add Task</button>
 
+  <!-- Button to clear all tasks -->
+  <button onclick="clearTasks()">Clear Tasks</button>
+
+  <!-- Unordered list to hold tasks -->
+  <ul id="taskList"></ul>
+
+</div>
+
+<!-- Link to main JavaScript file -->
 <script src="script.js"></script>
 
 </body>
